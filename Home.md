@@ -7,4 +7,4 @@ https://alexschell.shinyapps.io/tagtime-vis/ - Upload your log file and see some
 
 Other implementations
 ---------------------
-https://github.com/player-03/TagTime  - A java version that may be more useful for you if you don't live in the command line.
+https://github.com/player-03/TagTime  - A java version that may be more useful for you if you are on Windows or don't live in the command line.
