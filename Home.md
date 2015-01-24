@@ -4,3 +4,7 @@ Useful tools
 ------------
 http://tminder.meteor.com/ - Calculate the odds of getting pings within a certain time.<br/>
 https://alexschell.shinyapps.io/tagtime-vis/ - Upload your log file and see some graphs.
+
+Other implementations
+---------------------
+https://github.com/player-03/TagTime  - A java version that may be more useful for you if you don't live in the command line.
