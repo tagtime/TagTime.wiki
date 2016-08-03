@@ -9,3 +9,5 @@ Useful tools
 Other implementations
 ---------------------
 https://github.com/player-03/TagTime -- A java version that may be more useful for you if you are on Windows or don't live in the command line.
+
+http://forum.beeminder.com/t/announcing-trak-an-alternative-to-tagtime/2004 -- a Mac OS X GUI version
