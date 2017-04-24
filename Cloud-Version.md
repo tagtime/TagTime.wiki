@@ -6,8 +6,7 @@ The ideas fall into a few categories: data entry, viewing history, and Beeminder
 
 - Straight on the website, of course.
 - Android (and iOS?) apps.
-- Command-line tool
-    - How many users depend on that one, as opposed to the Android app?
+- Native macOS app that works without an internet connection ([Electron](https://electron.atom.io/)?)
 
 One key point here is that pings and tags should sync ~instantly across all the platforms.
 
@@ -19,15 +18,14 @@ With a cloud version the history should be unified and shared, naturally. In add
 
 ## Beeminder Integration
 
-The main kinds of integration that I can see are:
+Integrations currently in the wild include:
 
-- Stream a set of tags (eg. `work`) to a Do More goal.
-- As above, but also with a "negative" set (eg. `distracted`) that cost a penalty if TagTime catches you drifting off.
+- Stream a set of tags (eg, `work`) to a Do More goal.
+- As above, but also with a "negative" set (eg, `distracted`) that cost a penalty if TagTime catches you drifting off.
+- Arbitrary boolean combinations of tags (eg, all pings tagged `entertainment` that aren't also tagged `socializing` sent to a goal for less solitary tv-watching).
 
-Any more?
-
-Also the previous integration was very heavy-handed, deleting all data and forcibly keeping Beeminder's data set matching the TagTime data exactly. @dreeves mentioned a one-week statue of limitations, but I (@shepheb) am not entirely sure what he meant.
+Also the Perl TagTime was very heavy-handed, forcing Beeminder's data to sync with the TagTime log no matter how far back in time you edited your TagTime data. @dreeves proposes a one-week statute of limitations for all autodata sources. Namely, if you edit data at the source (in this case TagTime) then you can count on that getting automatically reflected in Beeminder as well, but only for the past week. If you edit older data then you're on your own.
 
 # Plan
 
-The real-time synchronization proposed here is a great fit for Firebase's real-time database. I plan to build this first as a web app, and then add the Android client. I'll make this into my 20% project at Google.
+The real-time synchronization proposed here is a great fit for Firebase's real-time database. I (@shepheb) plan to build this first as a web app, and then add the Android client. I'll make this into my 20% project at Google.
