@@ -29,3 +29,15 @@ Also the Perl TagTime was very heavy-handed, forcing Beeminder's data to sync wi
 # Plan
 
 The real-time synchronization proposed here is a great fit for Firebase's real-time database. I (@shepheb) plan to build this first as a web app, and then add the Android client. I'll make this into my 20% project at Google.
+
+## Design Points
+
+Some problems and solutions.
+
+### Synchronization of Pings
+
+Given the random nature of TagTime, we need a single source of truth for that randomness. Then all devices can ring simultaneously on a ping, rather than haphazardly.
+
+If we want to handle devices which are offline (and we do), then we need a list of future pings that's synced across devices. 300 future pings is only 2.4KB, and covers more than 9 days.
+
+**Plan**: Use a Firebase Function to maintain between 300 and 400 future pings for every user in the RTDB. Then devices should ring within a couple seconds of each other, when a ping fires.
